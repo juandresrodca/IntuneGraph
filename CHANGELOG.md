@@ -11,7 +11,7 @@ of this file are tag ranges, and the two versions before it keep their commit ra
 
 ## [Unreleased]
 
-## [0.3.0] - 2026-11-15
+## [0.3.0] - 2026-12-16
 
 The first version published to the PowerShell Gallery. A minor bump rather than a patch
 because the module name changed, and pre-1.0 SemVer puts a breaking change there.
