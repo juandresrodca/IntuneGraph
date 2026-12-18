@@ -190,7 +190,7 @@ When something is broken rather than surprising, [docs/troubleshooting.md](docs/
 
 ## Requirements
 
-- **PowerShell 7+** recommended; ** Windows PowerShell 5.1 ** supported.
+- **PowerShell 7+** recommended; **Windows PowerShell 5.1** supported.
 - `Microsoft.Graph.Authentication` (only for live tenant use; loaded on demand). Demo mode needs nothing.
 
 ## Contributing
