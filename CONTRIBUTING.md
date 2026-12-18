@@ -25,14 +25,14 @@ live tenant. Nothing in the test suite loads it.
 ```
 src/IntuneGraphKit/
 ├── Public/          one file per exported cmdlet — this is the supported surface
-├── Private/         internals: Fetch, Normalize, GraphModel, Query, Emit, Mcp, Util
+├── Private/         internals: DataSource, Fetch, Normalize, GraphModel, Query, Emit, Mcp, Util
 ├── DemoData/        the Silver Chariot Corporate tenant, shipped via -DemoData
 └── Assets/          the self-contained HTML report template
 tests/
 ├── IntuneGraph.Tests.ps1     the Pester 5 suite
 ├── New-ContosoFixtures.ps1   the generator that writes both fixture trees
 └── Fixtures/contoso/         what the tests read
-docs/                fixtures, permissions, MCP wiring, discoverability, publishing
+docs/                guides and reference pages linked from README.md and CONTRIBUTING.md
 tools/mcp/           the MCP stdio launcher
 tools/gif/           the README demo recorder
 site/                the Astro page behind the GitHub Pages demo
@@ -44,7 +44,8 @@ rendered headlessly by `tools/gif/`, not screen-captured, so regenerating it nee
 fresh `Export-IntuneGraph -DemoData` rather than a recording session.
 
 The rule that keeps the codebase honest: **`Invoke-IgRequest` is the only seam
-that knows whether data is live or mocked.** Fetchers, normalisers, the graph
+that knows whether data is live or mocked.** It lives in
+[`DataSource.ps1`](src/IntuneGraphKit/Private/DataSource.ps1). Fetchers, normalisers, the graph
 builder, queries and the emitters are all mode-blind. If a change makes any of
 them aware of where the data came from, it belongs somewhere else.
 
