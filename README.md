@@ -39,7 +39,19 @@ That builds the bundled **Silver Chariot Corporate** demo tenant and opens the i
 ## Ask your AI *why* a policy applies, and get the group path, not a guess
 
 IntuneGraph ships an **MCP server**, so Claude Code or GitHub Copilot can query the
-graph directly:
+graph directly.
+
+With `IntuneGraphKit` installed, use `Start-IntuneGraphMcp` in your MCP client configuration. Replace the snapshot path with your own and keep `-InputFormat Text` so PowerShell reads JSON-RPC as text.
+
+```json
+{
+  "command": "pwsh",
+  "args": ["-NoLogo", "-NoProfile", "-NonInteractive", "-InputFormat", "Text",
+           "-Command", "Import-Module IntuneGraphKit; Start-IntuneGraphMcp -Path 'D:/snapshots/contoso/graph.json'"]
+}
+```
+
+For a repository checkout, use the bundled wrapper instead.
 
 ```bash
 claude mcp add intunegraph -- pwsh -NoLogo -NoProfile -NonInteractive \
@@ -147,9 +159,27 @@ Export-IntuneGraph -Html -PassThru | Show-IntuneGraph -Open
 Get-IntuneTarget    -Identity <deviceName|UPN|GUID>
 Get-IntuneBlastRadius -Group <groupName>
 Find-IntuneOrphan
+Disconnect-IntuneGraph
 ```
 
 `Export-IntuneGraph` is the only command that talks to Graph. It writes a `graph.json` snapshot; every query runs against that snapshot: fast, offline, and reproducible.
+
+Use `Import-IntuneGraph -Path ./graph.json` to load the saved snapshot in another session.
+
+## Command reference
+
+| Command | What it does |
+| --- | --- |
+| `Connect-IntuneGraph` | Open a Microsoft Graph connection for a live export. |
+| `Disconnect-IntuneGraph` | End the module’s current Graph session. |
+| `Export-IntuneGraph` | Write a snapshot of the live graph to disk. |
+| `Import-IntuneGraph` | Load a saved JSON snapshot for offline use. |
+| `Get-IntuneGraphNode` | Find nodes in a snapshot by their attributes. |
+| `Get-IntuneTarget` | Identify assignments that apply to a device or user. |
+| `Get-IntuneBlastRadius` | Summarize what depends on a group. |
+| `Find-IntuneOrphan` | Find unassigned objects and broken assignments. |
+| `Show-IntuneGraph` | Render the graph as a standalone HTML file. |
+| `Start-IntuneGraphMcp` | Serve the snapshot through the module’s MCP command. |
 
 ## Permissions & security
 
