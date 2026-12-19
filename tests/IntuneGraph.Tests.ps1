@@ -336,3 +336,19 @@ Describe 'Show-IntuneGraph (HTML)' {
         $html | Should -Match '"nodes":'
     }
 }
+
+Describe 'CITATION.cff' {
+    It 'points at this repository, matching the manifest ProjectUri' {
+        # Schema validation alone would pass a copied template pointing at the
+        # wrong repository. Compare against the manifest instead, so the
+        # copy-paste case fails here. No version field on purpose: the Gallery
+        # holds the per-version record, and a version here would be a third
+        # place to bump at release time.
+        $cff = Get-Content (Join-Path $PSScriptRoot '..\CITATION.cff') -Raw
+        $manifest = Import-PowerShellDataFile $script:ModulePath
+        $projectUri = $manifest.PrivateData.PSData.ProjectUri
+        $cff | Should -Match ([regex]::Escape("repository-code: `"$projectUri`""))
+        $cff | Should -Match ([regex]::Escape("url: `"$projectUri`""))
+        $cff | Should -Not -Match '(?m)^version:'
+    }
+}

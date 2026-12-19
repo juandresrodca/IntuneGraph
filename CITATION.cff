@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use IntuneGraph in a write-up, a deck or a blog post, please cite this repository."
+title: "IntuneGraph: an interactive relationship graph for Microsoft Intune, with a read-only MCP server"
+abstract: >-
+  IntuneGraph turns a Microsoft Intune tenant into an interactive relationship
+  graph, so what applies to a device or user, and why, becomes a query instead
+  of a flat list. It ships as the IntuneGraphKit PowerShell module with a
+  bundled MCP server, reads Microsoft Graph with zero write scopes, and works
+  offline against demo data.
+type: software
+authors:
+  - given-names: "Juan Andres"
+    family-names: "Rodriguez"
+    alias: "juandresrodca"
+    website: "https://github.com/juandresrodca"
+repository-code: "https://github.com/juandresrodca/IntuneGraph"
+url: "https://github.com/juandresrodca/IntuneGraph"
+license: MIT
+keywords:
+  - intune
+  - entra-id
+  - microsoft-graph
+  - mem
+  - endpoint
+  - mdm
+  - graph
+  - visualization
+  - mcp
+  - model-context-protocol
+  - ai
+  - copilot
+  - windows
+  - macos
+  - linux
