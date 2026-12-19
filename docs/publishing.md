@@ -271,30 +271,3 @@ command — revoke it on the Gallery first, then issue a new one and replace the
 Deleting and re-pushing a tag is safe only while nothing was published under it. Once the
 Gallery lists the version, the tag stays where it is.
 
----
-
-## The first release
-
-Status as of 15 November 2026: **nothing has been published**, and the first tag is also
-the first time the `publish` job runs.
-
-- The release is prepared: `ModuleVersion` is `0.3.0`, both hardcoded version strings
-  match it, `SECURITY.md` lists `0.3.x` as current, and the changelog section is dated.
-  There are still no git tags and no GitHub releases. `0.1.0` and `0.2.0` predate the
-  pipeline, which is why [CHANGELOG.md](../CHANGELOG.md) says they cannot be installed
-  with `-RequiredVersion`.
-- The repository has no Actions secrets, so `PSGALLERY_API_KEY` does not exist yet. A
-  tag pushed now would pass CI and the tag check, then stop at *PSGALLERY_API_KEY is not
-  set*.
-
-What is left is the human part: create the key, set the secret, and push `v0.3.0` from
-the merge commit. If that happens on a later day than the changelog heading says, correct
-the date first.
-
-Read *When it goes wrong* before the tag goes up, not after. The `publish` job has not
-been exercised end to end: that `Publish-PSResource` is available to the PowerShell on the
-runner rests on the note in `build.ps1`, not on a run. If the first attempt fails at that
-step and nothing is listed, the version is unspent and the fix is a pull request, not a
-new number.
-
-Once `0.3.0` is on the Gallery and the checks in step 5 pass, delete this section.
