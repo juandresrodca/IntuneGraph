@@ -31,13 +31,12 @@ failing live export narrows the problem to auth, permissions or the tenant itsel
 
 ### `Install-Module IntuneGraphKit` cannot find the package
 
-**Cause.** It is not published yet. The README shows the install command the module is
-heading towards, and the PowerShell Gallery badge resolves to nothing until the first
-release is cut — tracked in
-[#5](https://github.com/juandresrodca/IntuneGraph/issues/5). Publishing is a deliberate
-manual step; the procedure is in [publishing.md](publishing.md).
+**Cause.** The package name is **IntuneGraphKit**, published on the PowerShell Gallery
+since 0.3.0. A misspelled name, an old PowerShellGet, or a Gallery outage all surface
+as "no match was found". The similarly named `IntuneGraph` package is an unrelated
+module by another author.
 
-**Fix.** Run it from source:
+**Fix.** Check the name, update PowerShellGet, or run it from source:
 
 ```powershell
 git clone https://github.com/juandresrodca/IntuneGraph.git
@@ -368,7 +367,6 @@ chooses the working directory.
 
 | | Tracking |
 |---|---|
-| `Install-Module IntuneGraphKit` does not work yet — the package is unpublished | [#5](https://github.com/juandresrodca/IntuneGraph/issues/5) |
 | The MCP server version and `graph.json` `toolVersion` are hard-coded rather than read from the manifest | [#13](https://github.com/juandresrodca/IntuneGraph/issues/13) |
 | Traversal performance on tenants with 1,000+ devices and users | [#1](https://github.com/juandresrodca/IntuneGraph/issues/1) |
 
