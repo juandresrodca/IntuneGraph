@@ -1,6 +1,6 @@
 # IntuneGraph
 
-**Turn your Microsoft Intune tenant into an interactive relationship graph, and ask your AI why a policy applies through the bundled MCP server.** See what applies to a device or user and why, preview a group's blast radius, find broken assignments. Read-only Graph, offline demo, self-contained HTML viewer. Zero write scopes.
+Turn your Microsoft Intune tenant into an interactive relationship graph, and ask your AI why a policy applies through the bundled MCP server. See what applies to a device or user and why, preview a group's blast radius, find broken assignments. Read-only Graph, offline demo, self-contained HTML viewer. Zero write scopes.
 
 [![PowerShell Gallery](https://img.shields.io/powershellgallery/v/IntuneGraphKit)](https://www.powershellgallery.com/packages/IntuneGraphKit)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%7C%207%2B-5391FE)](#requirements)
@@ -9,7 +9,7 @@
 [![MCP](https://img.shields.io/badge/MCP-server%20included-8A2BE2)](docs/mcp.md)
 [![Tests](https://img.shields.io/badge/tests-fixture--driven-blue)](tests/)
 
-> Intune assignments *are* a graph, groups nest, filters narrow,  includes  and excludes fight. But every existing tool shows you flat lists. IntuneGraph makes the graph the data model, so the questions admins actually ask become simple queries.
+> Intune assignments form a graph: groups nest, filters narrow assignments, and includes and excludes interact. IntuneGraph stores those relationships as its data model, so assignment questions can be answered with the group path included.
 
 ---
 Demo:
@@ -24,7 +24,7 @@ Import-Module IntuneGraphKit
 Export-IntuneGraph -DemoData -PassThru | Show-IntuneGraph -Open
 ```
 
-> The Gallery package is **IntuneGraphKit**. The `IntuneGraph` package on the Gallery is an unrelated module by another author, and unlike this one it writes to Intune. Check the name before you install.
+> The Gallery package is `IntuneGraphKit`. The `IntuneGraph` package on the Gallery is an unrelated module by another author, and unlike this one it writes to Intune. Check the name before you install.
 >
 > Prefer running from source? Clone the repository and import the manifest directly:
 >
@@ -33,13 +33,13 @@ Export-IntuneGraph -DemoData -PassThru | Show-IntuneGraph -Open
 > Import-Module .\IntuneGraph\src\IntuneGraphKit\IntuneGraphKit.psd1 -Force
 > ```
 
-That builds the bundled **Silver Chariot Corporate** demo tenant and opens the interactive graph in your browser: zero Graph auth, zero setup. The whole tool works offline against demo data, which means you can evaluate it (and contribute to it) without ever touching a real tenant.
+That builds the bundled Silver Chariot Corporate demo tenant and opens the interactive graph in your browser. Demo mode needs no Graph sign-in and works offline, so you can evaluate the tool without connecting to a real tenant.
 
 ---
 
-## Ask your AI *why* a policy applies, and get the group path, not a guess
+## Ask your AI why a policy applies
 
-IntuneGraph ships an **MCP server**, so Claude Code or GitHub Copilot can query the
+IntuneGraph ships an MCP server, so Claude Code or GitHub Copilot can query the
 graph directly.
 
 With `IntuneGraphKit` installed, use `Start-IntuneGraphMcp` in your MCP client configuration. Replace the snapshot path with your own and keep `-InputFormat Text` so PowerShell reads JSON-RPC as text.
@@ -77,12 +77,11 @@ claude mcp add intunegraph -- pwsh -NoLogo -NoProfile -NonInteractive \
 
 Answering *why* a policy applies means resolving group nesting, assignment filters and
 include/exclude collisions, which is what this graph is made of, so the server returns a
-resolved path rather than a list. Tools that read the live tenant answer the other half of
+resolved group path. Tools that read the live tenant answer the other half of
 the question, and [docs/comparison.md](docs/comparison.md#community-tools-that-overlap)
 sets out the overlap and the closest twin to this server.
 
-**And it never touches your tenant.** The server reads a local `graph.json` snapshot,
-so the assistant gets the answers without ever getting your credentials. You decide
+The server reads a local `graph.json` snapshot and does not connect to your tenant, so the assistant does not receive your credentials. You decide
 when to refresh it. Six read-only tools: `intune_target`, `intune_blast_radius`,
 `intune_orphans`, `intune_path`, `intune_node`, `intune_summary`. See
 [docs/mcp.md](docs/mcp.md).
@@ -98,7 +97,7 @@ for the server and the method for using it) is specified in
 ![IntuneGraph interactive demo: groups, apps, policies and filters laid out as a relationship graph, with one app's include edge and exclude edge picked out from the rest](docs/img/demo.gif)
 
 `Show-IntuneGraph` writes the graph to a single self-contained HTML file. The renderer,
-the styles and the data are all inlined, so the page makes **zero network calls**: no
+the styles and the data are all inlined, so the page makes zero network calls: no
 CDN, no web fonts, no telemetry. It opens from disk, offline, with nothing to install,
 and a Pester test fails the build if the generated report links to anything external.
 Because the data travels inside the file, treat a report from a real tenant the way you
@@ -106,7 +105,7 @@ would treat the `graph.json` it came from.
 
 ---
 
-## The three questions it answers
+## Questions it answers
 
 ### 1. "What applies to this device, and *why*?"  →  `Get-IntuneTarget`
 
@@ -122,7 +121,7 @@ Win Compliance          CompliancePolicy AppliesPreFilter           DEV-FIN-01 -
 Win11 Security Baseline ConfigPolicy     Applies                    DEV-FIN-01 -> SG-Finance -> SG-AllStaff
 ```
 
-The **`Via`** column is the exact group path that causes each assignment, through nesting, and it is what flat-list tools do not give you. Add `-IncludeExcluded` to see what's blocked by an exclusion and why.
+The `Via` column shows the group path that causes each assignment, including nesting. Add `-IncludeExcluded` to see what's blocked by an exclusion and why.
 
 ### 2. "What breaks if I touch this group?"  →  `Get-IntuneBlastRadius`
 
@@ -133,7 +132,7 @@ Adding 'KIOSK-01' to 'SG-Finance':
   Gains 3 workload(s), loses 0.
 ```
 
-Preview the impact of a membership change **before** you make it: exactly which policies, apps and scripts a device or user gains or loses, resolved through nesting and exclusions.
+Preview the impact of a membership change before you make it: which policies, apps and scripts a device or user gains or loses, resolved through nesting and exclusions.
 
 ### 3. "What's assigned to nothing / broken?"  →  `Find-IntuneOrphan`
 
@@ -184,7 +183,7 @@ Use `Import-IntuneGraph -Path ./graph.json` to load the saved snapshot in anothe
 
 ## Permissions & security
 
-IntuneGraph requests **four read-only scopes and zero write scopes**, and the code contains **no `POST`/`PATCH`/`DELETE` paths**: the single function that calls Graph hardcodes `GET`.
+IntuneGraph requests four read-only scopes and zero write scopes, and the code contains no `POST`/`PATCH`/`DELETE` paths: the single function that calls Graph hardcodes `GET`.
 
 | Scope | Why |
 |---|---|
@@ -193,46 +192,46 @@ IntuneGraph requests **four read-only scopes and zero write scopes**, and the co
 | `DeviceManagementManagedDevices.Read.All` | managed devices |
 | `Group.Read.All` | groups + membership |
 
-No telemetry. The HTML report makes **zero network calls** (the renderer is vendored inline). Your data never leaves the `graph.json` you exported. See [docs/permissions.md](docs/permissions.md).
+No telemetry. The HTML report makes zero network calls (the renderer is vendored inline). Queries run against the `graph.json` you exported. See [docs/permissions.md](docs/permissions.md).
 
 Found a security problem? Please report it privately. The process, the supported versions and the guarantees this project treats as invariants are in [SECURITY.md](SECURITY.md).
 
 ## How it stacks up
 
-IntuneGraph is the relationship-and-impact layer rather than another config-backup tool. The excellent tools below solve adjacent problems; use them together.
+IntuneGraph covers assignment relationships and membership impact. The tools below cover adjacent jobs such as config backup, and can be used alongside it.
 
 | | IntuneGraph | [IntuneAssignmentChecker](https://github.com/ugurkocde/IntuneAssignmentChecker) | [IntuneCD](https://github.com/almenscorner/IntuneCD) | Intune portal |
 |---|:--:|:--:|:--:|:--:|
 | "What applies to X" as a list | ✅ | ✅ | – | ✅ |
-| **Membership path** ("via" / why) | ✅ | – | – | – |
-| **Blast-radius / change impact** | ✅ | – | – | – |
-| **Assignment hygiene checks** | ✅ | partial | – | – |
-| **Interactive graph visualization** | ✅ | – | – | – |
-| **MCP server (ask an AI, offline)** | ✅ | – | – | – |
+| Membership path ("via" / why) | ✅ | – | – | – |
+| Blast-radius / change impact | ✅ | – | – | – |
+| Assignment hygiene checks | ✅ | partial | – | – |
+| Interactive graph visualization | ✅ | – | – | – |
+| MCP server (ask an AI, offline) | ✅ | – | – | – |
 | Config backup / config-as-code | – | – | ✅ | – |
 
-Wondering when to reach for **Graph Explorer** or the **Intune admin centre** instead? [docs/comparison.md](docs/comparison.md) has the decision table, four worked workflows, and an explicit list of what IntuneGraph will *not* tell you.
+For Graph Explorer or the Intune admin centre, [docs/comparison.md](docs/comparison.md) has the decision table, four worked workflows, and an explicit list of what IntuneGraph will *not* tell you.
 
 The same guide credits the wider set of community projects that overlap with this one (live-tenant assignment auditors, cross-tenant migration tooling, app-supersedence reporting and operational dashboards), with a line each on when to reach for them instead: [community tools that overlap](docs/comparison.md#community-tools-that-overlap).
 
 Shorter questions (which package to install, why an exclusion wins, what `AppliesPreFilter` means, whether `graph.json` is safe to share) are answered in [docs/FAQ.md](docs/FAQ.md).
 
-When something is broken rather than surprising, [docs/troubleshooting.md](docs/troubleshooting.md) goes failure mode by failure mode (consent refused partway through an export, a throttled tenant that looks like a hang, an empty graph, a blank report, 5.1-versus-7 differences, an MCP server the client will not start), each written as symptom, cause and fix.
+When something is broken, [docs/troubleshooting.md](docs/troubleshooting.md) goes failure mode by failure mode (consent refused partway through an export, a throttled tenant that looks like a hang, an empty graph, a blank report, 5.1-versus-7 differences, an MCP server the client will not start), each written as symptom, cause and fix.
 
 ## Requirements
 
-- **PowerShell 7+** recommended; **Windows PowerShell 5.1** supported.
+- PowerShell 7+ recommended; Windows PowerShell 5.1 supported.
 - `Microsoft.Graph.Authentication` (only for live tenant use; loaded on demand). Demo mode needs nothing.
 
 ## Contributing
 
-Every test runs on fixtures: **no tenant needed to contribute**. `.\build.ps1 -Task Test`. [CONTRIBUTING.md](CONTRIBUTING.md) covers the layout, the build tasks, the PSScriptAnalyzer settings and the guarantees a change must not break; see [docs/fixtures.md](docs/fixtures.md) for how the demo tenant is structured and how to add a scenario.
+Every test runs on fixtures, so contributing does not need a tenant. `.\build.ps1 -Task Test`. [CONTRIBUTING.md](CONTRIBUTING.md) covers the layout, the build tasks, the PSScriptAnalyzer settings and the guarantees a change must not break; see [docs/fixtures.md](docs/fixtures.md) for how the demo tenant is structured and how to add a scenario.
 
-Decisions that are easy to undo by accident are written down rather than remembered: [docs/permissions.md](docs/permissions.md) for the read-only scope guarantees, [docs/discoverability.md](docs/discoverability.md) for what the repository's topics and description are meant to do.
+Decisions that are easy to undo by accident are written down: [docs/permissions.md](docs/permissions.md) for the read-only scope guarantees, [docs/discoverability.md](docs/discoverability.md) for what the repository's topics and description are meant to do.
 
 What changed between versions, and what is queued for the next one, is in [CHANGELOG.md](CHANGELOG.md); how a version gets cut and published is [CONTRIBUTING.md](CONTRIBUTING.md#releasing).
 
-Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md); security problems go through [SECURITY.md](SECURITY.md)'s private route rather than the issue tracker.
+Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md); security problems go through [SECURITY.md](SECURITY.md)'s private route, not the issue tracker.
 
 
 ## License

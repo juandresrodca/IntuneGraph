@@ -36,10 +36,10 @@ because the module name changed, and pre-1.0 SemVer puts a breaking change there
   the clone-and-import sequence from
   [docs/troubleshooting.md](docs/troubleshooting.md) now leads instead, with
   `Install-Module` kept underneath and marked as the route once published. The Gallery
-  version badge is out of the badge row until that publish — it rendered as *not found*,
+  version badge is out of the badge row until that publish, it rendered as *not found*,
   which reads as a broken project rather than an unreleased one. Restoring both is step 6
   of *Prepare the release* in [docs/publishing.md](docs/publishing.md).
-- **BREAKING — the module is now `IntuneGraphKit`**: `Install-Module IntuneGraphKit`,
+- **BREAKING, the module is now `IntuneGraphKit`**: `Install-Module IntuneGraphKit`,
   `Import-Module IntuneGraphKit`. The name `IntuneGraph` on the PowerShell Gallery
   belongs to an unrelated module by another author, and a Gallery package name has to
   match the module name. Cmdlet names, the `graph.json` format, the MCP server name and
@@ -53,7 +53,7 @@ because the module name changed, and pre-1.0 SemVer puts a breaking change there
   the module has a freshly generated `GUID` ahead of its first Gallery publish.
 
 ### Added
-- [docs/FAQ.md](docs/FAQ.md): thirteen questions that keep arriving — which Gallery
+- [docs/FAQ.md](docs/FAQ.md): thirteen questions that keep arriving, which Gallery
   package to install and why the name matters, delegated versus app-only auth, why an
   exclusion beats an include through a nested group, what `AppliesPreFilter` does and
   does not claim, why `Get-IntuneTarget` can return nothing, what an export costs on a
@@ -65,7 +65,7 @@ because the module name changed, and pre-1.0 SemVer puts a breaking change there
 - Dependabot covers the two npm trees and the workflow actions: `site` (the Astro
   page `pages.yml` publishes) and `tools/gif` (the demo recorder) weekly with minor
   and patch grouped per tree, and `github-actions` monthly. The actions entry is the
-  one that matters most — `release.yml` publishes to the PowerShell Gallery, so an
+  one that matters most, `release.yml` publishes to the PowerShell Gallery, so an
   abandoned or compromised action there has the widest reach of anything in the
   repository. `*.psd1` module dependencies are not a dependabot ecosystem and remain
   unwatched.
@@ -91,7 +91,7 @@ because the module name changed, and pre-1.0 SemVer puts a breaking change there
 ## [0.2.0] - 2026-09-06
 
 ### Added
-- `Start-IntuneGraphMcp` — run IntuneGraph as an MCP (Model Context Protocol) stdio
+- `Start-IntuneGraphMcp`, run IntuneGraph as an MCP (Model Context Protocol) stdio
   server, so an AI assistant can query the graph and answer *why* a policy applies,
   with the real membership path. Six read-only tools: `intune_target`,
   `intune_blast_radius` (including what-if membership changes), `intune_orphans`,
@@ -101,7 +101,7 @@ because the module name changed, and pre-1.0 SemVer puts a breaking change there
   clients can probe and negotiate instead of hanging on the stdio pipe.
 - `tools/mcp/mcp-server.ps1` launcher and [docs/mcp.md](docs/mcp.md) with Claude Code,
   `.mcp.json` and VS Code Copilot wiring.
-- The server serves a `graph.json` snapshot only — it never connects to Microsoft
+- The server serves a `graph.json` snapshot only, it never connects to Microsoft
   Graph, never writes a file, and forces the session to a disconnected state for its
   whole lifetime, so an assistant never receives tenant credentials. It reloads the
   snapshot automatically when the file changes on disk.
@@ -111,18 +111,18 @@ because the module name changed, and pre-1.0 SemVer puts a breaking change there
 Initial release.
 
 ### Added
-- `Export-IntuneGraph` — read-only Graph snapshot to `graph.json` (config &
+- `Export-IntuneGraph`, read-only Graph snapshot to `graph.json` (config &
   compliance policies, apps, platform/remediation scripts, assignment filters,
   groups with nesting, members, managed devices, All-Devices/All-Users builtins).
-- `Get-IntuneTarget` — resolve everything that applies to a device/user, with the
+- `Get-IntuneTarget`, resolve everything that applies to a device/user, with the
   full membership path, include/exclude (exclusion-wins) and filter annotation.
-- `Get-IntuneBlastRadius` — group impact report plus `-WhatIfAddMember` /
+- `Get-IntuneBlastRadius`, group impact report plus `-WhatIfAddMember` /
   `-WhatIfRemoveMember` change simulation.
-- `Find-IntuneOrphan` — six hygiene checks (Unassigned, EmptyTarget,
+- `Find-IntuneOrphan`, six hygiene checks (Unassigned, EmptyTarget,
   IncludeExcludeCollision, BrokenGroupReference, UnusedFilter, MixedTargeting).
-- `Show-IntuneGraph` — self-contained interactive HTML viewer (dependency-free
+- `Show-IntuneGraph`, self-contained interactive HTML viewer (dependency-free
   renderer, zero network calls), with `-Focus` neighborhood mode.
-- `Connect-IntuneGraph` / `Disconnect-IntuneGraph` — least-privilege, read-only.
+- `Connect-IntuneGraph` / `Disconnect-IntuneGraph`, least-privilege, read-only.
 - `Import-IntuneGraph` / `Get-IntuneGraphNode`.
 - Bundled Contoso demo tenant (`-DemoData`) and fixture-driven Pester suite.
 

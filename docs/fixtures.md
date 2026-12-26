@@ -1,8 +1,8 @@
 # Fixtures & the Silver Chariot Corporate demo tenant
 
 IntuneGraph's tests and `-DemoData` mode run against **fixtures**: verbatim
-Microsoft Graph response bodies stored on disk. This means the whole tool — and
-its test suite — works with **no tenant, no credentials, and no network**.
+Microsoft Graph response bodies stored on disk. This means the whole tool, and
+its test suite, works with **no tenant, no credentials, and no network**.
 
 ## How the switch works
 

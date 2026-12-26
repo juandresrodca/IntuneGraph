@@ -1,7 +1,7 @@
 # Choosing the right tool: IntuneGraph, Graph Explorer and the Intune admin centre
 
 IntuneGraph is not a replacement for the Intune admin centre, and it is not a nicer
-Graph Explorer. It answers a different class of question — *relationship* questions —
+Graph Explorer. It answers a different class of question, *relationship* questions,
 and it answers them against a local snapshot rather than a live tenant.
 
 This guide is for an Intune administrator deciding which of the three to open, not for
@@ -17,22 +17,21 @@ a Graph API expert. If you only read one section, read
 |---|:--:|:--:|:--:|
 | List policies, apps, scripts and filters | ✅ | ✅ | ✅ |
 | See a policy's assignment list | ✅ | ✅ | ✅ |
-| Answer **"why does this apply to this device?"** with the group path | ✅ | – | – |
-| Resolve **nested** group membership through several levels | ✅ | manual | – |
-| See which **exclusion** beat which include, and where it came from | ✅ | manual | – |
-| Preview **what a membership change would do** before making it | ✅ | – | – |
+| Answer "why does this apply to this device?" with the group path | ✅ | – | – |
+| Resolve nested group membership through several levels | ✅ | manual | – |
+| See which exclusion beat which include, and where it came from | ✅ | manual | – |
+| Preview what a membership change would do before making it | ✅ | – | – |
 | Find orphaned, broken or self-cancelling assignments in one pass | ✅ | – | – |
 | Read a raw property the UI does not surface | – | ✅ | – |
 | Explore an endpoint you have never called before | – | ✅ | – |
-| **Change** anything | – | ✅ | ✅ |
+| Change anything | – | ✅ | ✅ |
 | See a device's real compliance and check-in state | – | ✅ | ✅ |
-| See whether a policy actually landed on a device | – | ✅ | ✅ |
+| See whether a policy landed on a device | – | ✅ | ✅ |
 | Work offline, on a plane, with no tenant | ✅ | – | – |
 | Hand a colleague a self-contained artefact | ✅ | – | – |
 | Run it unattended in a pipeline | ✅ | – | – |
 
-The pattern: **the portal and Graph Explorer are authoritative about state, IntuneGraph
-is authoritative about structure.** Anything you are about to click on belongs in the
+The portal and Graph Explorer show current state. IntuneGraph shows assignment structure from the snapshot. Anything you are about to click on belongs in the
 portal. Anything shaped like *"…and why?"* belongs here.
 
 ---
@@ -77,7 +76,7 @@ Legacy VPN Profile      ConfigPolicy     Excluded                  KIOSK-01 -> S
 ```
 
 The `Via` column is the answer: `SG-Kiosks` is nested inside `SG-AllStaff`, and the
-baseline targets the parent. Nothing in the portal shows you that chain — it shows the
+baseline targets the parent. Nothing in the portal shows you that chain, it shows the
 baseline targeting `SG-AllStaff` and leaves the nesting for you to reconstruct by hand.
 
 `-IncludeExcluded` is what turns "it does not apply" into "it does not apply *because*
@@ -119,8 +118,8 @@ BrokenGroupReference    High     Old CRM             (targets a deleted group)
 IncludeExcludeCollision High     Legacy VPN Profile  (same group included and excluded)
 ```
 
-Six checks are available — `Unassigned`, `EmptyTarget`, `IncludeExcludeCollision`,
-`BrokenGroupReference`, `UnusedFilter`, `MixedTargeting` — and you can narrow with
+Six checks are available, `Unassigned`, `EmptyTarget`, `IncludeExcludeCollision`,
+`BrokenGroupReference`, `UnusedFilter`, `MixedTargeting`, and you can narrow with
 `-Check`. `MixedTargeting` is the quiet one: a device-scoped policy excluding a *user*
 group does nothing at all, and the portal accepts the configuration without complaint.
 
@@ -131,9 +130,9 @@ Export-IntuneGraph -Html -PassThru | Show-IntuneGraph -Focus SG-Finance -Depth 2
 ```
 
 `Show-IntuneGraph` writes a single self-contained HTML file with the renderer vendored
-inline — no CDN, no network calls — so it survives being attached to a change request
+inline, no CDN, no network calls, so it survives being attached to a change request
 or opened on a machine with no tenant access. `-Focus` and `-Depth` trim the graph to
-the neighbourhood you are actually arguing about.
+the neighbourhood under discussion.
 
 Treat the output like the `graph.json` it came from: it describes your tenant, so it is
 sensitive.
@@ -183,7 +182,7 @@ The habit worth forming:
 
 1. **Ask in IntuneGraph.** Get the path, the blast radius, the orphan list.
 2. **Verify in the portal.** Open the policy and the group the `Via` column named.
-3. **Change in the portal.** IntuneGraph has no write path — the single function that
+3. **Change in the portal.** IntuneGraph has no write path, the single function that
    calls Graph hardcodes `GET`.
 4. **Re-export.** A snapshot taken before the change still describes the old tenant.
 
@@ -195,10 +194,10 @@ group rule in the meantime, the `Via` path you are looking at is history.
 ## Performance and refresh cadence
 
 `Export-IntuneGraph` is the only command that talks to Graph. Everything else runs
-against the snapshot, offline, at local-file speed — which is why iterating on a
+against the snapshot, offline, at local-file speed, which is why iterating on a
 troubleshooting question costs nothing after the first export.
 
-What the export actually costs:
+Export cost:
 
 - **Workloads** are a handful of calls, each with `$expand=assignments`.
 - **Groups** dominate. Membership is expanded one call per group, so export time scales
@@ -217,7 +216,7 @@ Sensible cadence:
 | Anything you will act on | Re-export first; a stale snapshot is a wrong answer |
 
 For unattended runs, use certificate-based app-only auth with the four read-only
-application permissions — see [permissions.md](permissions.md).
+application permissions, see [permissions.md](permissions.md).
 
 ---
 
@@ -229,7 +228,7 @@ Being explicit about this is more useful than a longer feature list.
   an assignment carries a filter, names the filter, and stops. It does not evaluate the
   filter rule against a device's properties. Treat `AppliesPreFilter` as *"reaches this
   device unless the filter says otherwise"* and check the rule in the portal.
-- **Whether the policy actually landed.** There is no per-device delivery, success or
+- **Whether the policy landed.** There is no per-device delivery, success or
   error state in the model. "Applies" is a statement about targeting, not about what the
   device did with it.
 - **Compliance state.** Device nodes carry a name, an operating system and an Entra
@@ -242,7 +241,7 @@ Being explicit about this is more useful than a longer feature list.
   so they cannot appear in a `Via` path even when they are the real reason a device
   behaves the way it does.
 - **Anything that changed after the export.** The snapshot has no live connection. This
-  is the point — it makes queries fast, offline and reproducible — but it means the
+  is the point, it makes queries fast, offline and reproducible, but it means the
   answer is always as old as the file.
 - **Dynamic group rule evaluation.** Membership is read as Entra reports it at export
   time; IntuneGraph does not re-evaluate `membershipRule` against a device.
@@ -256,31 +255,31 @@ portal owns state.
 
 IntuneGraph is not the only project working on Intune assignments, and for several
 questions it is not the best answer. The tools below overlap with part of its scope.
-Each row says what the project does and when to reach for it instead — the honest
+Each row says what the project does and when to reach for it instead, the honest
 answer is often "that one".
 
 | Project | What it does | Reach for it when |
 |---|---|---|
 | [IntuneAssignmentChecker](https://github.com/ugurkocde/IntuneAssignmentChecker) | PowerShell 7 module, on the PowerShell Gallery, that audits assignments for a user, group or device from a menu-driven interface; flags unassigned policies and empty assignment groups, and writes an HTML report | you want an assignment audit straight against the live tenant with no export step, or a report to hand to someone |
-| [IntuneAssignmentChecker-MCP](https://github.com/ugurkocde/IntuneAssignmentChecker-MCP) | read-only MCP server over Graph `/beta`, running locally over stdio with delegated browser sign-in and an OS-protected token cache | you want an assistant to answer assignment questions about the tenant *as it is right now*. This is the closest twin to IntuneGraph's own MCP server, which reads an offline `graph.json` snapshot instead — live state against reproducible structure is the real trade-off between them |
+| [IntuneAssignmentChecker-MCP](https://github.com/ugurkocde/IntuneAssignmentChecker-MCP) | read-only MCP server over Graph `/beta`, running locally over stdio with delegated browser sign-in and an OS-protected token cache | you want an assistant to answer assignment questions about the tenant *as it is right now*. This is the closest twin to IntuneGraph's own MCP server, which reads an offline `graph.json` snapshot instead, live state against reproducible structure is the real trade-off between them |
 | [IntuneManagement](https://github.com/Micke-K/IntuneManagement) | WPF PowerShell application for export, import, copy, compare and documentation of Intune and Azure objects, including cross-tenant migration with a generated group migration table and dependency-aware import ordering | you need to back up, clone or migrate configuration between tenants. IntuneGraph has no write path at all |
 | [Get-IntuneAppAssignmentsAndRelationsReport](https://github.com/petripaavola/Get-IntuneAppAssignmentsAndRelationsReport) | HTML reports for app assignments with impact counts, plus a second report for app supersedence and dependency relationships, including detection-rule checks on superseded apps | the question is about applications specifically. Supersedence and dependency chains are relationships IntuneGraph does not model, and this is the tool that does |
 | [GroupCentricDocumentation](https://github.com/MHimken/GroupCentricDocumentation) | visualises what is assigned to a given group and emits JSON, with a Mermaid mind-map format in development | you want the group's-eye view documented for later comparison. It asks the same question as `Get-IntuneBlastRadius`, from the group side rather than the change side |
-| [GetIntuneAssignments](https://github.com/sibranda/GetIntuneAssignments) | C#/.NET desktop application for looking up which assignments target a given Entra group, device or user, with CSV export | you want a point-and-click lookup rather than a shell. The `Via` path is not its job — it tells you *what* targets the object, not the chain |
-| [intune-dashboard](https://github.com/haavarstein/intune-dashboard) | client-side browser dashboard over live Graph and local diagnostic exports, covering operational tabs such as app install failures, hardware, Autopilot, BitLocker key escrow and compliance posture | you need operational state — did it install, is the key escrowed, is the device healthy. That is precisely the class of question IntuneGraph refuses to answer |
+| [GetIntuneAssignments](https://github.com/sibranda/GetIntuneAssignments) | C#/.NET desktop application for looking up which assignments target a given Entra group, device or user, with CSV export | you want a point-and-click lookup rather than a shell. The `Via` path is not its job, it tells you *what* targets the object, not the chain |
+| [intune-dashboard](https://github.com/haavarstein/intune-dashboard) | client-side browser dashboard over live Graph and local diagnostic exports, covering operational tabs such as app install failures, hardware, Autopilot, BitLocker key escrow and compliance posture | you need operational state, did it install, is the key escrowed, is the device healthy. That is precisely the class of question IntuneGraph refuses to answer |
 
 Two things worth saying plainly about this list. The first is that live-tenant tools and
 snapshot tools are not competitors: an audit of what is true now and a reproducible
 model you can diff, query offline and attach to a change request are different jobs, and
 most administrators want both. The second is that if you maintain one of these projects
-and the row above describes it wrongly or unfairly, please open an issue — a correction
+and the row above describes it wrongly or unfairly, please open an issue, a correction
 from the person who wrote the tool is worth more than anything inferred from its README.
 
 ---
 
 ## Related reading
 
-- [permissions.md](permissions.md) — the four read-only scopes, app-only auth, national clouds
-- [mcp.md](mcp.md) — asking the same questions from Claude Code or Copilot
-- [fixtures.md](fixtures.md) — the demo tenant, and how to add a scenario
-- [discoverability.md](discoverability.md) — what the repository's topics and description are for
+- [permissions.md](permissions.md), the four read-only scopes, app-only auth, national clouds
+- [mcp.md](mcp.md), asking the same questions from Claude Code or Copilot
+- [fixtures.md](fixtures.md), the demo tenant, and how to add a scenario
+- [discoverability.md](discoverability.md), what the repository's topics and description are for
