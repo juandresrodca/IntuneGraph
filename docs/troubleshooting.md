@@ -4,8 +4,8 @@ Every failure mode of this module that has needed explaining, in the order you m
 them: installing, connecting, exporting, querying, viewing the report, and running the
 MCP server. Each entry is **symptom → cause → fix**.
 
-Short questions — which package to install, why an exclusion wins, what
-`AppliesPreFilter` means — are answered in [FAQ.md](FAQ.md). This page is for the cases
+Short questions, which package to install, why an exclusion wins, what
+`AppliesPreFilter` means, are answered in [FAQ.md](FAQ.md). This page is for the cases
 where something is broken rather than merely surprising.
 
 ---
@@ -22,7 +22,7 @@ Get-IntuneGraphNode -Name '*'                                     # 3. what is a
 ```
 
 If (1) opens a populated graph, the module, the renderer and your PowerShell are all
-fine — demo mode makes zero network calls and touches no tenant, so a working demo and a
+fine, demo mode makes zero network calls and touches no tenant, so a working demo and a
 failing live export narrows the problem to auth, permissions or the tenant itself.
 
 ---
@@ -83,7 +83,7 @@ fixture mode and the whole test suite run with nothing installed.
 Install-Module Microsoft.Graph.Authentication -Scope CurrentUser
 ```
 
-Only `Microsoft.Graph.Authentication` is needed — not the full `Microsoft.Graph` meta
+Only `Microsoft.Graph.Authentication` is needed, not the full `Microsoft.Graph` meta
 module, which is large and brings nothing this module uses.
 
 ### Consent is refused, or the export fails partway with 403
@@ -108,8 +108,8 @@ $want = 'DeviceManagementConfiguration.Read.All','DeviceManagementApps.Read.All'
 $want | Where-Object { (Get-MgContext).Scopes -notcontains $_ }
 ```
 
-Anything that prints has not been consented. If your tenant restricts user consent — the
-common case — a Global Administrator, Privileged Role Administrator or Cloud Application
+Anything that prints has not been consented. If your tenant restricts user consent, the
+common case, a Global Administrator, Privileged Role Administrator or Cloud Application
 Administrator has to consent for the organisation once; after that every admin reusing
 the Microsoft Graph PowerShell application inherits it. All four are read-only and the
 module contains no write code path, which is the argument to put in the request; see
@@ -120,7 +120,7 @@ and re-run from the start.
 
 ### `Granted scopes exceed IntuneGraph's minimum: …`
 
-**Cause.** Not an error — a deliberate warning. Consent for the Microsoft Graph
+**Cause.** Not an error, a deliberate warning. Consent for the Microsoft Graph
 PowerShell application is cumulative per tenant and per user, so a scope anyone granted
 it previously (often `Directory.Read.All`) is still in your token even though this
 module never asks for it and cannot use it.
@@ -141,7 +141,7 @@ Connect-IntuneGraph -TenantId <tenant> -ClientId <appId> -CertificateThumbprint 
 **Fix.** `Connect-IntuneGraph -UseDeviceCode` for a remote session, or certificate-based
 app-only auth for anything unattended. A client secret in a scheduled task is a
 credential in plain text holding read access to your whole directory's group membership
-— use a certificate.
+use a certificate.
 
 ---
 
@@ -178,11 +178,11 @@ export fails loudly rather than returning a partial graph.
    nothing. The calls succeed, return empty collections, and the graph is empty.
 3. **An empty fixture root.** With `-FromFixtures`, every fixture file present but
    containing `{"value":[]}` produces exactly this. A *missing* file is a hard error
-   instead — see below.
+   instead, see below.
 4. **The tenant really is empty.** A fresh lab tenant with no policies and no groups
    exports an empty graph correctly.
 
-**Fix.** Prove the pipeline with `Export-IntuneGraph -DemoData` — if the demo graph has
+**Fix.** Prove the pipeline with `Export-IntuneGraph -DemoData`, if the demo graph has
 nodes, the module is fine and the problem is tenant-side. Then compare the Intune admin
 centre's own counts against the summary the export prints.
 
@@ -196,7 +196,7 @@ catch.
 
 **Fix.** Create the file with a `{"value":[]}` envelope if the emptiness is the point.
 [fixtures.md](fixtures.md) documents the directory layout and the API version each
-collection lives on — Settings Catalog policies, scripts, remediations and assignment
+collection lives on, Settings Catalog policies, scripts, remediations and assignment
 filters are on `beta`, the rest on `v1.0`, and the path must match.
 
 ### The output landed somewhere I did not expect
@@ -224,7 +224,7 @@ this session*. A new shell has no session graph.
 
 ### `Identity 'X' is ambiguous. Candidates: …`
 
-**Cause.** Two objects share a display name — most often a device and the user it is
+**Cause.** Two objects share a display name, most often a device and the user it is
 named after, or a group and a policy. Graph does not enforce uniqueness on
 `displayName`, so neither can the resolver.
 
@@ -239,7 +239,7 @@ Covered in the FAQ, which walks the four causes in order of likelihood:
 
 ### `The -Graph argument is not an IntuneGraph graph object`
 
-**Cause.** Something other than a graph reached `-Graph` — commonly the `FileInfo` that
+**Cause.** Something other than a graph reached `-Graph`, commonly the `FileInfo` that
 `Show-IntuneGraph` returns, piped onward.
 
 **Fix.** Pipe from `Export-IntuneGraph -PassThru` or `Import-IntuneGraph`.
@@ -266,7 +266,7 @@ a pipeline.
    Select-String -Path .\IntuneGraph.html -SimpleMatch '__IG_DATA__'
    ```
 
-   Any match means a partial or mixed-version install — re-import the manifest by path
+   Any match means a partial or mixed-version install, re-import the manifest by path
    and regenerate.
 4. **The file was re-saved by an editor.** `graph.json` and the report are written as
    UTF-8 **without** a BOM on purpose. Re-saving either with `Set-Content -Encoding UTF8`
@@ -274,7 +274,7 @@ a pipeline.
    break the parse. Write through `[System.IO.File]::WriteAllText` with
    `UTF8Encoding($false)` if you must post-process.
 5. **A viewer that strips inline script.** The report is one self-contained file with the
-   renderer, the styles and the data inlined — a document preview pane, a wiki embed or a
+   renderer, the styles and the data inlined, a document preview pane, a wiki embed or a
    mail client will show a blank frame. Open it from disk in a real browser.
 
 The browser console names the real cause in cases 2–4 and is worth opening before
@@ -283,8 +283,8 @@ anything else.
 ### `-Focus` shows almost nothing
 
 **Cause.** `-Focus` renders only the neighbourhood around a node, `-Depth 2` by default,
-with edges treated as undirected. A leaf node — an unassigned policy, a device in no
-groups — has a correspondingly tiny neighbourhood.
+with edges treated as undirected. A leaf node, an unassigned policy, a device in no
+groups, has a correspondingly tiny neighbourhood.
 
 **Fix.** Raise `-Depth`, or drop `-Focus` to see the whole graph.
 
@@ -293,15 +293,15 @@ groups — has a correspondingly tiny neighbourhood.
 **Cause.** The data travels inside the file, so size tracks node and edge count. Tens of
 megabytes on a large tenant is normal.
 
-**Fix.** Nothing to fix, but treat the file the way you treat `graph.json` — it carries
+**Fix.** Nothing to fix, but treat the file the way you treat `graph.json`, it carries
 the same tenant description inline, and is the same thing to leak.
 
 ---
 
 ## Windows PowerShell 5.1 versus PowerShell 7
 
-Both are supported — `PowerShellVersion = '5.1'`, `CompatiblePSEditions = Desktop, Core`
-— and the test suite is expected to pass on both. 5.1 is there because it is what is
+Both are supported, `PowerShellVersion = '5.1'`, `CompatiblePSEditions = Desktop, Core`
+and the test suite is expected to pass on both. 5.1 is there because it is what is
 already on a domain-joined admin workstation, and needing a runtime install is a bad
 reason not to run a read-only report. Choosing freshly, choose 7.
 
@@ -311,7 +311,7 @@ What actually differs:
 |---|---|---|
 | Gallery install | needs TLS 1.2 set by hand (above) | works |
 | Graph traversal | noticeably slower on large graphs | recommended |
-| `Set-Content -Encoding UTF8` | writes a BOM — do not use it on `graph.json` | BOM-free |
+| `Set-Content -Encoding UTF8` | writes a BOM, do not use it on `graph.json` | BOM-free |
 | `$IsWindows` | does not exist; `Show-IntuneGraph -Open` falls back to `$env:OS` | defined |
 | Microsoft Graph SDK | supported, not the primary target | what it is developed against |
 
@@ -325,8 +325,8 @@ and a new one that does not will pass on 7 and fail on 5.1. See
 
 ## MCP server
 
-The three failures that account for most of them — a profile printing to stdout, an
-unresolved `-Path`, and the server apparently doing nothing in a terminal — are in
+The three failures that account for most of them, a profile printing to stdout, an
+unresolved `-Path`, and the server apparently doing nothing in a terminal, are in
 [mcp.md § Troubleshooting](mcp.md#troubleshooting), along with how to drive the handshake
 by hand. Two more that are not:
 
@@ -376,7 +376,7 @@ Open an [issue](https://github.com/juandresrodca/IntuneGraph/issues) with:
 
 - `$PSVersionTable.PSVersion` and `(Get-Module IntuneGraphKit).Version`
 - the command you ran and the full error, from `-Verbose` where the cmdlet supports it
-- the `metadata` block from the top of `graph.json` — **with `tenantId` and `tenantName`
+- the `metadata` block from the top of `graph.json`, **with `tenantId` and `tenantName`
   removed**, which leaves the counts, the schema version and the export timestamp
 
 Do not attach `graph.json` or an HTML report. Both describe your tenant's targeting and

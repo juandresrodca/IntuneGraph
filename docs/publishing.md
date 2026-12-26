@@ -33,7 +33,7 @@ Six places carry it. Only the first is checked by CI.
 
 | Where | What it controls | Checked |
 |---|---|---|
-| `ModuleVersion` in [`src/IntuneGraphKit/IntuneGraphKit.psd1`](../src/IntuneGraphKit/IntuneGraphKit.psd1) | The Gallery version, and what `Install-Module` resolves | Yes — the tag must equal `v` plus this |
+| `ModuleVersion` in [`src/IntuneGraphKit/IntuneGraphKit.psd1`](../src/IntuneGraphKit/IntuneGraphKit.psd1) | The Gallery version, and what `Install-Module` resolves | Yes, the tag must equal `v` plus this |
 | [`CHANGELOG.md`](../CHANGELOG.md) | The `## [x.y.z] - date` heading, a fresh empty `## [Unreleased]` above it, and a compare link at the foot of the file | No |
 | [`SECURITY.md`](../SECURITY.md), *Supported versions* | Which versions receive fixes | No |
 | `$script:IgMcpServerVersion` in `src/IntuneGraphKit/Private/Mcp.ps1` | The version the MCP server reports in `serverInfo` | No |
@@ -47,7 +47,7 @@ it lands, bump both by hand and treat the grep in *Before you tag* as part of th
 
 Two places that look like version locations are not. `ReleaseNotes` in the manifest points
 at `CHANGELOG.md` on `main`, so it never needs editing per release. The README's Gallery
-badge read the version from the Gallery — it is **not in the README today**, because
+badge read the version from the Gallery, it is **not in the README today**, because
 until the first publish it rendered as *not found*; restoring it is step 6 of
 *Prepare the release* below.
 
@@ -56,7 +56,7 @@ until the first publish it rendered as *not found*; restoring it is step 6 of
 ## Manifest fields
 
 The manifest is the Gallery listing, and a published version's listing cannot be
-corrected in place — only a new version fixes it. So the fields get checked before a tag,
+corrected in place, only a new version fixes it. So the fields get checked before a tag,
 not after.
 
 | Field | Rule |
@@ -64,7 +64,7 @@ not after.
 | `ModuleVersion` | The one that changes every release. |
 | `GUID` | Never. It is the module's identity on the Gallery, and it was set once, before the first publish. |
 | `RootModule` and the folder | The folder, the manifest and the root module all carry the name `IntuneGraphKit`, and that name is the Gallery package name. Renaming any one of them breaks the publish. |
-| `Description` | The same text as the repository description, the README's opening paragraph and the awesome-entra entry. Change the pitch in all four in one commit — see [*One description, not four*](discoverability.md#one-description-not-four). |
+| `Description` | The same text as the repository description, the README's opening paragraph and the awesome-entra entry. Change the pitch in all four in one commit, see [*One description, not four*](discoverability.md#one-description-not-four). |
 | `Tags`, `CompatiblePSEditions` | `PSEdition_Desktop` and `PSEdition_Core` stay in `Tags`, alongside `CompatiblePSEditions = Desktop, Core`: together they drive the Gallery's edition filter. Keep `Tags` in step with the GitHub topics, which are a separate list. |
 | `ProjectUri`, `LicenseUri`, `IconUri`, `ReleaseNotes` | All `https://`. `IconUri` points at `docs/img/icon.png` on `main`, so that file has to stay where it is. |
 | `FunctionsToExport` | An explicit list, never `*`. A new cmdlet has to be added here and to the exports test in the suite, which pins the list. |
@@ -177,9 +177,9 @@ the name.
 
 [`release.yml`](../.github/workflows/release.yml) has two jobs and runs them in order:
 
-1. **`ci`** — the full matrix again, on the tagged commit, through the same
+1. **`ci`**, the full matrix again, on the tagged commit, through the same
    [`ci.yml`](../.github/workflows/ci.yml) a pull request runs.
-2. **`publish`** — only if `ci` passed. It first checks that the tag equals
+2. **`publish`**, only if `ci` passed. It first checks that the tag equals
    `v<ModuleVersion>` and stops with *Nothing was published* if not, then runs
    `./build.ps1 -Task Publish`.
 
@@ -187,7 +187,7 @@ That task calls `Publish-PSResource -Path src/IntuneGraphKit -Repository PSGalle
 the key taken from `$env:PSGALLERY_API_KEY`. It is `Publish-PSResource`, not
 `Publish-Module`: it is the cmdlet of the maintained PSResourceGet module, which
 `build.ps1` notes ships with PowerShell 7.4 and later, so the workflow installs nothing.
-It is also why the publish job needs PowerShell 7 even though the module supports 5.1 —
+It is also why the publish job needs PowerShell 7 even though the module supports 5.1,
 the module's floor and the pipeline's are not the same thing.
 
 ### 5. Confirm it from the outside
@@ -212,8 +212,8 @@ release-notes link, and that the module appears under both PowerShell edition fi
 
 ### 6. Create the GitHub release
 
-The workflow publishes to the Gallery and does nothing else — it has `contents: read`
-only — so the GitHub release is a human step. Do it after the Gallery check, so that the
+The workflow publishes to the Gallery and does nothing else, it has `contents: read`
+only, so the GitHub release is a human step. Do it after the Gallery check, so that the
 release marked *Latest* never points at a version that failed to publish.
 
 ```powershell
@@ -252,8 +252,8 @@ gh secret set PSGALLERY_API_KEY
 That prompts for the value instead of taking it as an argument.
 
 An expired key fails at the `publish` job, after CI has already passed, so check the
-expiry before you push a tag. If the key is ever exposed — in a log, an issue, a pasted
-command — revoke it on the Gallery first, then issue a new one and replace the secret.
+expiry before you push a tag. If the key is ever exposed, in a log, an issue, a pasted
+command, revoke it on the Gallery first, then issue a new one and replace the secret.
 
 ---
 

@@ -40,9 +40,9 @@ Instances of abusive, harassing, or otherwise unacceptable behavior may be repor
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 
-> **Not a conduct matter:** a graph that shows an assignment you believe is wrong, a hygiene check you think is too blunt, or a disagreement about the four read-only scopes in [docs/permissions.md](docs/permissions.md) is a correctness problem rather than a conduct one. Those belong in an issue, or — where a real tenant's data or a write path is involved — in [SECURITY.md](SECURITY.md)'s private reporting route. Being wrong about Intune, bluntly, is not a Code of Conduct violation; how it is expressed can be.
+> **Not a conduct matter:** a graph that shows an assignment you believe is wrong, a hygiene check you think is too blunt, or a disagreement about the four read-only scopes in [docs/permissions.md](docs/permissions.md) is a correctness problem rather than a conduct one. Those belong in an issue, or, where a real tenant's data or a write path is involved, in [SECURITY.md](SECURITY.md)'s private reporting route. Being wrong about Intune, bluntly, is not a Code of Conduct violation; how it is expressed can be.
 >
-> The one place this does bite: [docs/comparison.md](docs/comparison.md) and the README's comparison table name other people's projects by name. Criticism there is of software and scope — never of the people who maintain it. A pull request that sharpens a comparison into a swipe at an author will be closed on this basis rather than on taste.
+> The one place this does bite: [docs/comparison.md](docs/comparison.md) and the README's comparison table name other people's projects by name. Criticism there is of software and scope, never of the people who maintain it. A pull request that sharpens a comparison into a swipe at an author will be closed on this basis rather than on taste.
 
 ## Enforcement Guidelines
 

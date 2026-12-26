@@ -31,11 +31,11 @@ Connect-IntuneGraph -TenantId <tenant> -ClientId <appId> -CertificateThumbprint 
 
 - **No telemetry.** IntuneGraph never phones home.
 - **The HTML report makes zero network calls.** The graph renderer is a small
-  vendored, inline vanilla-JS force-directed layout — no CDN, no fonts, no
+  vendored, inline vanilla-JS force-directed layout, no CDN, no fonts, no
   analytics. Safe to open on an air-gapped machine.
 - **Your data stays local.** Everything lives in the `graph.json` you export.
   Treat that file as sensitive (it describes your tenant) and keep it out of
-  source control — the default `.gitignore` already excludes it.
+  source control, the default `.gitignore` already excludes it.
 
 ## National clouds
 

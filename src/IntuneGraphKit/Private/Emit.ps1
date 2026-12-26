@@ -95,10 +95,17 @@ function New-IgHtmlReport {
     }
     $metaJson = $metaObj | ConvertTo-Json -Depth 10 -Compress
 
-    # Guard against the token accidentally appearing inside data (it won't, but be safe).
+    # Tenant display names are free text and the data lands inside a script
+    # element, where a literal closing script tag in a name would end the
+    # block early. Escape angle brackets as unicode escapes, which are valid
+    # inside JSON strings and parse back to the original name, on every
+    # PowerShell edition. Title and metadata tokens are replaced before the
+    # data goes in, so no substitution can rewrite tenant data.
+    $dataJson = $dataJson.Replace('<', '\u003c').Replace('>', '\u003e')
+    $metaJson = $metaJson.Replace('<', '\u003c').Replace('>', '\u003e')
     $safeTitle = $Title.Replace('&', '&amp;').Replace('<', '&lt;').Replace('>', '&gt;')
-    $html = $template.Replace('"__IG_DATA__"', $dataJson)
-    $html = $html.Replace('"__IG_META__"', $metaJson)
+    $html = $template.Replace('"__IG_META__"', $metaJson)
     $html = $html.Replace('__IG_TITLE__', $safeTitle)
+    $html = $html.Replace('"__IG_DATA__"', $dataJson)
     return $html
 }

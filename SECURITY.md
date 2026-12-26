@@ -17,7 +17,7 @@ Please include:
 - the module version (`(Get-Module IntuneGraphKit).Version`) and PowerShell version
   (`$PSVersionTable.PSVersion`),
 - what you did, what happened, and what you expected,
-- a minimal reproduction — **against `-DemoData` wherever possible**, never against a
+- a minimal reproduction, **against `-DemoData` wherever possible**, never against a
   real tenant export,
 - any redacted output (see *Sharing evidence safely* below).
 
@@ -68,7 +68,7 @@ its renderer inline and makes zero network requests. Nothing is sent anywhere; t
 no analytics, no update check, no error reporting.
 
 **The MCP server never touches your tenant.** `Start-IntuneGraphMcp` serves a local
-`graph.json` snapshot over stdio. It holds no credentials and cannot refresh itself —
+`graph.json` snapshot over stdio. It holds no credentials and cannot refresh itself,
 you decide when to re-export. An AI assistant wired to it gets answers about your
 tenant, never access to it.
 
@@ -82,7 +82,7 @@ An exported graph contains device names, user principal names, group names and
 membership, and your full assignment topology. That is a map of your estate. Treat the
 export the way you would treat any tenant extract:
 
-- keep it out of source control — the shipped [`.gitignore`](.gitignore) excludes
+- keep it out of source control, the shipped [`.gitignore`](.gitignore) excludes
   `*.graph.json` and `graph.json`, but verify before you commit,
 - do not attach a real export to an issue, a discussion or a support ticket,
 - store it on encrypted media, and delete it when the analysis is done,
@@ -99,12 +99,12 @@ Export-IntuneGraph -DemoData -PassThru | Show-IntuneGraph
 
 The bundled Silver Chariot Corporate tenant exercises nested groups, filters and include/exclude
 collisions without a single real identifier. If a report genuinely needs tenant shape,
-send counts and structure — "1 400 devices, 6-deep nesting, 3 exclusion groups" — not
+send counts and structure, "1 400 devices, 6-deep nesting, 3 exclusion groups", not
 names, not GUIDs, not the file.
 
 ## Out of scope
 
-- Vulnerabilities in Microsoft Graph, Intune or Entra ID — report those to
+- Vulnerabilities in Microsoft Graph, Intune or Entra ID, report those to
   [MSRC](https://msrc.microsoft.com/report).
 - Anything requiring an attacker who already has your `graph.json` or your tenant
   credentials.

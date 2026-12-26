@@ -3,8 +3,8 @@
 How IntuneGraph is meant to be found, and why each field says what it says.
 
 This file exists so that the repository's topics and description are a **decision on
-record** rather than something that drifts. Anyone changing them — including the daily
-maintenance task — should change this file in the same commit, with the reason.
+record** rather than something that drifts. Anyone changing them, including the daily
+maintenance task, should change this file in the same commit, with the reason.
 
 ---
 
@@ -14,7 +14,7 @@ maintenance task — should change this file in the same commit, with the reason
 |---|---|---|
 | **GitHub search and topic pages** | Someone types `intune assignments` into GitHub, or lands on `github.com/topics/intune`. The topics decide whether this repo is in that result set at all. | Repository settings → Topics |
 | **The live demo** | `https://juandresrodca.github.io/IntuneGraph/demo/`, published by `.github/workflows/pages.yml`. Set as the repository homepage so it appears as a link in search results and in the sidebar. | Repository settings → Website |
-| **PowerShell Gallery** | The install route, `Install-Module IntuneGraphKit` — see [*The Gallery name*](#the-gallery-name-intunegraphkit) for why it is not `IntuneGraph`. Gallery search reads the `Tags` in `src/IntuneGraphKit/IntuneGraphKit.psd1`, which are a separate list from GitHub topics and should stay in step with them. | `IntuneGraphKit.psd1` |
+| **PowerShell Gallery** | The install route, `Install-Module IntuneGraphKit`, see [*The Gallery name*](#the-gallery-name-intunegraphkit) for why it is not `IntuneGraph`. Gallery search reads the `Tags` in `src/IntuneGraphKit/IntuneGraphKit.psd1`, which are a separate list from GitHub topics and should stay in step with them. | `IntuneGraphKit.psd1` |
 
 The README's first screen is the fourth surface, and the only one that converts a
 visitor into a user. It leads with the demo command that needs no tenant, because the
@@ -28,8 +28,8 @@ for is visible without scrolling rather than a screen further down.
 
 The project is IntuneGraph; the module on the Gallery is **IntuneGraphKit**. That was
 not a choice between two names. `IntuneGraph` on the PowerShell Gallery was already
-taken — by an unrelated module from another author that uploads, assigns and removes
-Intune apps — and a Gallery package name has to equal the module name.
+taken, by an unrelated module from another author that uploads, assigns and removes
+Intune apps, and a Gallery package name has to equal the module name.
 
 The difference matters in one direction. Anyone who types the project name into
 `Install-Module` gets the other module: one with write cmdlets, installed on the
@@ -46,9 +46,9 @@ the cmdlet names, the MCP server name (`intunegraph`) and the report title.
 
 GitHub allows twenty. The rule for adding one: **a real practitioner would type it into
 a search box.** Not a description of the code, not a technology the project happens to
-use internally — a phrase somebody looking for this kind of tool would actually use.
+use internally, a phrase somebody looking for this kind of tool would actually use.
 
-### Product terms — what the tool is about
+### Product terms: what the tool is about
 
 | Topic | The search it serves |
 |---|---|
@@ -59,16 +59,16 @@ use internally — a phrase somebody looking for this kind of tool would actuall
 | `mem` | The Microsoft Endpoint Manager era shorthand. Still typed by people who learned the product under that name. |
 | `mdm` | The generic category. Broad, but it is how people outside the Microsoft stack search. |
 | `microsoft-graph` | The API this reads. A large, active topic page in its own right. |
-| `entra-id` | Group membership and nesting is Entra, not Intune — resolving it is half of what this tool does. |
+| `entra-id` | Group membership and nesting is Entra, not Intune, resolving it is half of what this tool does. |
 
-### Practitioner terms — where this community actually is
+### Practitioner terms: where this community actually is
 
 | Topic | The search it serves |
 |---|---|
 | `modern-workplace` | The umbrella the M365 consulting world files this work under. |
 | `msendpointmgr` | The community hub the Intune audience already reads. A deliberate signal of which crowd this is for. |
 
-### Capability terms — what it does that others do not
+### Capability terms: what it does that others do not
 
 | Topic | The search it serves |
 |---|---|
@@ -76,7 +76,7 @@ use internally — a phrase somebody looking for this kind of tool would actuall
 | `mcp` | The repo ships an MCP server ([`docs/mcp.md`](mcp.md)). Currently one of the fastest-moving topic pages on GitHub. |
 | `model-context-protocol` | The same audience, written out. Both are in heavy use. |
 
-### Implementation terms — only where they are how people search
+### Implementation terms: only where they are how people search
 
 | Topic | The search it serves |
 |---|---|
@@ -84,7 +84,7 @@ use internally — a phrase somebody looking for this kind of tool would actuall
 | `powershell-module` | Narrows to installable modules rather than to loose scripts. Matches the PSGallery install route. |
 
 Deliberately **not** used: `azure`, `windows`, `automation`, `devops`. Each is true and
-each is useless — the topic pages are far too broad to send anyone here, and they dilute
+each is useless, the topic pages are far too broad to send anyone here, and they dilute
 the fifteen above.
 
 ---
@@ -101,7 +101,7 @@ The manifest `Tags` gained `EntraID` in the same change; it already carried `MCP
 Changing the list later still cannot be done by the maintenance tooling. Setting topics is
 `PUT /repos/{owner}/{repo}/topics`, which a fine-grained token can only call with
 **Administration: write**, and the token used for routine maintenance deliberately does
-not carry that permission — its whole blast radius is contents and issues. Repository
+not carry that permission, its whole blast radius is contents and issues. Repository
 settings are a human decision, which is the correct trade.
 
 So any change is a manual step. Either edit **Settings → General → Topics**, or run
@@ -235,5 +235,5 @@ a copy that quietly rots.
 ## Reviewing this
 
 Worth a look whenever the project gains a capability that someone would search for by
-name — the MCP server is exactly that case, and is why `mcp` is on the list at all.
+name, the MCP server is exactly that case, and is why `mcp` is on the list at all.
 Otherwise, leave it alone. Topics that change every month are topics nobody trusts.

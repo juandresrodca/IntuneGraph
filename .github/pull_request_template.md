@@ -25,9 +25,9 @@ Closes #
 ## Guarantees this change does not break
 
 These are the promises the README and SECURITY.md make to people running this against a
-live tenant — tick each one, or say in the description why it does not apply.
+live tenant, tick each one, or say in the description why it does not apply.
 
 - [ ] No write path to Graph: `Invoke-IgRequest` still hardcodes `GET`
 - [ ] No new Graph scopes beyond the four read-only ones in `docs/permissions.md`
-- [ ] No network calls from the generated HTML report — no CDN, no font fetch, no telemetry
+- [ ] No network calls from the generated HTML report, no CDN, no font fetch, no telemetry
 - [ ] No real tenant data anywhere in the diff, the tests or this description

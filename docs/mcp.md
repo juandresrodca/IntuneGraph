@@ -2,8 +2,7 @@
 
 `Start-IntuneGraphMcp` runs IntuneGraph as an [MCP](https://modelcontextprotocol.io)
 server over stdio, so an AI assistant can query your tenant's relationship graph
-directly. The interesting part is not that it can list policies — it's that it can
-answer **why** one applies, with the exact group path through nesting.
+directly. It can answer why a policy applies, with the group path through nesting.
 
 ```
 > why does Win11 Security Baseline apply to DEV-FIN-01?
@@ -15,10 +14,9 @@ answer **why** one applies, with the exact group path through nesting.
 
 ## Why this is safe to point an AI at
 
-The server reads a **local `graph.json` snapshot** and nothing else. It never
-connects to Microsoft Graph, never exports, and never writes a file — so the
-assistant never gets your tenant credentials, and there is no code path from a tool
-call to your live tenant.
+The server reads a local `graph.json` snapshot and nothing else. It does not
+connect to Microsoft Graph, export data, or write files, so the assistant does
+not receive your tenant credentials. Tool calls have no code path to your live tenant.
 
 That guarantee is enforced three ways:
 
@@ -82,7 +80,7 @@ claude mcp add intunegraph -- powershell.exe -NoLogo -NoProfile -NonInteractive 
 }
 ```
 
-### VS Code (GitHub Copilot) — `.vscode/mcp.json`
+### VS Code (GitHub Copilot): `.vscode/mcp.json`
 
 ```json
 {
@@ -122,14 +120,14 @@ the question entirely, which is why it's the recommended shape.
 | Tool | Answers |
 |---|---|
 | `intune_target` | What applies to this device or user, and the `Via` path that causes each assignment. Set `includeExcluded` to also see what's blocked and why. |
-| `intune_blast_radius` | What reaches a group's members, and — with `whatIfAddMember` / `whatIfRemoveMember` — exactly what a membership change would add or remove. |
+| `intune_blast_radius` | What reaches a group's members, and, with `whatIfAddMember` / `whatIfRemoveMember`, what a membership change would add or remove. |
 | `intune_orphans` | Assignment hygiene: unassigned workloads, empty or deleted target groups, include/exclude collisions, unused filters, mixed device/user targeting. |
 | `intune_path` | How two things are connected: why a workload reaches an entity, how a device nests into a group, what two entities share. |
-| `intune_node` | Name search across devices, users, groups, policies, apps, scripts and filters — for pinning down the exact name to use. |
+| `intune_node` | Name search across devices, users, groups, policies, apps, scripts and filters, for pinning down the exact name to use. |
 | `intune_summary` | Tenant, snapshot age and object counts. Worth checking before treating the data as current. |
 
-All six are read-only. A tool that fails — an unknown device name, an ambiguous
-identity — returns an error *result* rather than a protocol error, so the assistant
+All six are read-only. A tool that fails, an unknown device name, an ambiguous
+identity, returns an error *result* instead of a protocol error, so the assistant
 reads the message and retries instead of dropping the turn.
 
 ## Protocol notes
@@ -148,15 +146,15 @@ diagnostic goes to stderr, which MCP clients show in their logs.
 **The client says the server failed to start, or "unexpected token".**
 Almost always a PowerShell profile printing something. stdout is the protocol
 stream, so a single `Write-Host` in your profile corrupts the handshake. Make sure
-`-NoProfile` is in the args — it is load-bearing, not decoration.
+`-NoProfile` is in the args. Without it, profile output corrupts the protocol stream.
 
 **"No graph available."**
 The `-Path` didn't resolve. Use an absolute path: the client launches the server
-with an arbitrary working directory. The server fails fast at startup rather than
+with an arbitrary working directory. The server fails at startup instead of
 erroring on every call, so check the client's log pane for the reason.
 
 **Nothing happens when I run it in a terminal.**
-Correct — it's waiting on stdin for JSON-RPC. It's meant to be launched by a client.
+Correct, it's waiting on stdin for JSON-RPC. It's meant to be launched by a client.
 To check it by hand, pipe a request in:
 
 ```powershell
@@ -165,10 +163,10 @@ To check it by hand, pipe a request in:
 ```
 
 **I want to see what the client is asking for.**
-Add `-LogRequests` to the launcher args. Traces go to stderr, so they never disturb
+Add `-LogRequests` to the launcher args. Traces go to stderr, so they do not disturb
 the protocol stream.
 
 **The assistant quotes stale data.**
 The snapshot is a point-in-time export. Re-run `Export-IntuneGraph` over the same
-path — the server picks up the change on the next tool call — and ask it to check
+path, the server picks up the change on the next tool call, and ask it to check
 `intune_summary` for the snapshot age.

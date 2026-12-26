@@ -19,7 +19,7 @@ never ask for tenant credentials. Today that method lives in the admin's head an
 [docs/mcp.md](mcp.md). A skill is where Claude Code loads it from.
 
 What changes is packaging, and only packaging. The same six tools, the same launcher,
-the same `graph.json` snapshot — no new capability and no new code path to a tenant.
+the same `graph.json` snapshot, no new capability and no new code path to a tenant.
 
 ---
 
@@ -43,8 +43,8 @@ plugins. It copies a marketplace plugin into its local cache
 directory. A plugin in a subdirectory could not reach the launcher or the module; it
 would need a second copy of both, or a PowerShell Gallery install as a prerequisite.
 With `"source": "./"` in the marketplace entry, the launcher and the module travel with
-the plugin. The cost is that the cache holds the whole repository — site, tests and
-fixtures included — rather than just the module.
+the plugin. The cost is that the cache holds the whole repository, site, tests and
+fixtures included, rather than just the module.
 
 Once shipped, installing it is two commands in Claude Code:
 
@@ -55,7 +55,7 @@ Once shipped, installing it is two commands in Claude Code:
 
 ---
 
-## The manifest — `.claude-plugin/plugin.json`
+## The manifest: `.claude-plugin/plugin.json`
 
 ```json
 {
@@ -92,19 +92,19 @@ Each choice, and why:
 
 | Choice | Reason |
 |---|---|
-| Snapshot path as `userConfig`, type `file` | Claude Code asks for it when the plugin is enabled and substitutes it into `args` as `${user_config.snapshot}`, so the server needs no new configuration code. It is not marked `sensitive`: the value is a path, stored in user `settings.json`. The file it points at *is* sensitive — see [SECURITY.md](../SECURITY.md). |
+| Snapshot path as `userConfig`, type `file` | Claude Code asks for it when the plugin is enabled and substitutes it into `args` as `${user_config.snapshot}`, so the server needs no new configuration code. It is not marked `sensitive`: the value is a path, stored in user `settings.json`. The file it points at *is* sensitive, see [SECURITY.md](../SECURITY.md). |
 | `${CLAUDE_PLUGIN_ROOT}` for the launcher | Resolves to the plugin's installed copy in the cache, wherever that is. |
 | `-File` with the launcher, not `-Command` | With `-Command`, the host tries to CLIXML-deserialise the redirected JSON-RPC stream. [docs/mcp.md](mcp.md) has the detail. |
 | `-NoProfile` | Load-bearing, not decoration: a profile that prints anything corrupts stdout before the handshake. |
 | `pwsh` only | A manifest declares one command. The plugin therefore needs PowerShell 7; Windows PowerShell 5.1 users keep the `claude mcp add` route in [docs/mcp.md](mcp.md), which works today. |
-| No `version` | Setting it pins users to that string until it is bumped — a second version number to keep in step with `ModuleVersion`. Revisit at the first tagged release. |
-| No `allowed-tools` in the skill | The skill does not pre-approve its own tools. Whether a tool call runs without asking stays with the user's permission settings — the right default for anything pointed at tenant data, even read-only. |
+| No `version` | Setting it pins users to that string until it is bumped, a second version number to keep in step with `ModuleVersion`. Revisit at the first tagged release. |
+| No `allowed-tools` in the skill | The skill does not pre-approve its own tools. Whether a tool call runs without asking stays with the user's permission settings, the right default for anything pointed at tenant data, even read-only. |
 
-Enabled through the plugin, the tools are scoped to it — `intune_target` becomes
+Enabled through the plugin, the tools are scoped to it, `intune_target` becomes
 `mcp__plugin_intunegraph_intunegraph__intune_target`, and so on. That scoped name is
 what a hook matcher has to use.
 
-## The marketplace entry — `.claude-plugin/marketplace.json`
+## The marketplace entry: `.claude-plugin/marketplace.json`
 
 ```json
 {
@@ -133,15 +133,15 @@ disconnected for its whole lifetime.
 | Tool | Answers | Required input | Optional input |
 |---|---|---|---|
 | `intune_target` | What applies to a device or user, and the `Via` path that causes each assignment | `identity` | `type`, `includeExcluded` |
-| `intune_blast_radius` | What reaches a group's members — and, with a what-if, exactly what a membership change would add or remove | `group` | `whatIfAddMember`, `whatIfRemoveMember` |
-| `intune_orphans` | Assignment hygiene: unassigned workloads, empty or deleted targets, include/exclude collisions, unused filters, mixed targeting | — | `check`, `severity` |
-| `intune_path` | How two things are connected: why a workload reaches an entity, how a device nests into a group | `from`, `to` | — |
-| `intune_node` | Name search, for pinning down the exact name to use | — | `query`, `type`, `limit` |
-| `intune_summary` | Tenant, snapshot age and object counts | — | — |
+| `intune_blast_radius` | What reaches a group's members, and, with a what-if, exactly what a membership change would add or remove | `group` | `whatIfAddMember`, `whatIfRemoveMember` |
+| `intune_orphans` | Assignment hygiene: unassigned workloads, empty or deleted targets, include/exclude collisions, unused filters, mixed targeting | none | `check`, `severity` |
+| `intune_path` | How two things are connected: why a workload reaches an entity, how a device nests into a group | `from`, `to` | none |
+| `intune_node` | Name search, for pinning down the exact name to use | none | `query`, `type`, `limit` |
+| `intune_summary` | Tenant, snapshot age and object counts | none |, |
 
 ---
 
-## The skill — `skills/intune-assignments/SKILL.md`
+## The skill: `skills/intune-assignments/SKILL.md`
 
 The whole file. It is the method from *Why package it at all*, written for the
 assistant rather than the admin.
