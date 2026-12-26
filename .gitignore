@@ -30,6 +30,11 @@ coverage.xml
 .idea/
 *.user
 
+# Claude Code local files (kept on each machine, never committed)
+# The trailing slash keeps .claude-plugin/ trackable.
+.claude/
+CLAUDE.md
+
 # OS
 Thumbs.db
 .DS_Store
