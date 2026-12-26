@@ -11,6 +11,19 @@ of this file are tag ranges, and the two versions before it keep their commit ra
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-26
+
+### Fixed
+- The HTML report now escapes angle brackets in tenant display names before
+  inlining the graph, so a name containing a closing script tag can no longer
+  end the report script block or inject markup into the page
+  ([#44](https://github.com/juandresrodca/IntuneGraph/issues/44)). Title and
+  metadata tokens are replaced before the data is injected, so tenant data
+  containing a token name is preserved verbatim.
+- The README command reference now describes `Export-IntuneGraph` with all
+  three data sources and `Find-IntuneOrphan` with all six hygiene checks
+  ([#54](https://github.com/juandresrodca/IntuneGraph/issues/54)).
+
 ## [0.3.0] - 2026-12-17
 
 The first version published to the PowerShell Gallery. A minor bump rather than a patch
@@ -120,7 +133,8 @@ Initial release.
      which is where the convention and the reasoning for it now live. The boundaries are
      local to this repository: 0.2.0 is the single commit c79a3c1, and e2c3fb8 is the
      commit before it, the last of the 0.1.0 era. -->
-[Unreleased]: https://github.com/juandresrodca/IntuneGraph/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/juandresrodca/IntuneGraph/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/juandresrodca/IntuneGraph/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/juandresrodca/IntuneGraph/releases/tag/v0.3.0
 [0.2.0]: https://github.com/juandresrodca/IntuneGraph/compare/e2c3fb8...c79a3c1
 [0.1.0]: https://github.com/juandresrodca/IntuneGraph/commits/e2c3fb8

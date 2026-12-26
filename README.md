@@ -173,12 +173,12 @@ Use `Import-IntuneGraph -Path ./graph.json` to load the saved snapshot in anothe
 | --- | --- |
 | `Connect-IntuneGraph` | Open a Microsoft Graph connection for a live export. |
 | `Disconnect-IntuneGraph` | End the module’s current Graph session. |
-| `Export-IntuneGraph` | Write a snapshot of the live graph to disk. |
+| `Export-IntuneGraph` | Build a snapshot: from a live tenant, from `-DemoData`, or from `-FromFixtures`. |
 | `Import-IntuneGraph` | Load a saved JSON snapshot for offline use. |
 | `Get-IntuneGraphNode` | Find nodes in a snapshot by their attributes. |
 | `Get-IntuneTarget` | Identify assignments that apply to a device or user. |
-| `Get-IntuneBlastRadius` | Summarize what depends on a group. |
-| `Find-IntuneOrphan` | Find unassigned objects and broken assignments. |
+| `Get-IntuneBlastRadius` | Summarise what depends on a group. |
+| `Find-IntuneOrphan` | Scan the graph for assignment hygiene problems: six checks, from unassigned objects to broken group references. |
 | `Show-IntuneGraph` | Render the graph as a standalone HTML file. |
 | `Start-IntuneGraphMcp` | Serve the snapshot through the module’s MCP command. |
 

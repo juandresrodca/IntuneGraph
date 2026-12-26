@@ -335,6 +335,18 @@ Describe 'Show-IntuneGraph (HTML)' {
         @($externals).Count | Should -Be 0
         $html | Should -Match '"nodes":'
     }
+    It 'escapes a display name that would end the script block' {
+        $json = '{"schemaVersion":"1.0","metadata":{"tenantName":"T"},"nodes":[{"id":"device:1","type":"device","name":"x</script><b>__IG_TITLE__</b>","properties":{}}],"edges":[]}'
+        $jsonPath = Join-Path $TestDrive 'hostile.json'
+        Set-Content -LiteralPath $jsonPath -Value $json -Encoding UTF8
+        $g = Import-IntuneGraph -Path $jsonPath
+        $htmlPath = Join-Path $TestDrive 'hostile.html'
+        Show-IntuneGraph -Graph $g -OutputPath $htmlPath 6>$null | Out-Null
+        $html = Get-Content $htmlPath -Raw
+        ([regex]::Matches($html, '</script>')).Count | Should -Be 1
+        $html | Should -Match '\\u003c/script\\u003e'
+        $html | Should -Match '__IG_TITLE__'
+    }
 }
 
 Describe 'CITATION.cff' {
